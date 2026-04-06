@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agropecuária Ebenézer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --yellow: #F5A800;
+    --yellow-light: #FFD166;
+    --red: #C0392B;
+    --green: #1B7A3E;
+    --green-light: #27AE60;
+    --dark: #1A1A1A;
+    --off-white: #FAF7F0;
+    --white: #ffffff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--off-white);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 48px;
+    background: rgba(26,26,26,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 3px solid var(--yellow);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .nav-logo .badge {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: var(--yellow);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-weight: 900;
+    color: var(--dark); line-height: 1;
+    border: 2px solid var(--red);
+  }
+  .nav-logo span {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 700;
+    color: var(--white); letter-spacing: 0.5px;
+  }
+  .nav-logo span em { color: var(--yellow); font-style: normal; }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.8); text-decoration: none;
+    font-weight: 700; font-size: 14px; letter-spacing: 1px;
+    text-transform: uppercase; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--yellow); }
+  .nav-cta {
+    background: var(--yellow); color: var(--dark);
+    border: none; padding: 10px 24px; border-radius: 4px;
+    font-family: 'Nunito', sans-serif; font-weight: 800;
+    font-size: 14px; letter-spacing: 0.5px; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    text-transform: uppercase;
+  }
+  .nav-cta:hover { background: var(--yellow-light); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--dark);
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    position: relative; overflow: hidden;
+    padding-top: 80px;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 60% 50%, rgba(245,168,0,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  /* diagonal stripe decoration */
+  .hero-stripes {
+    position: absolute; right: 0; top: 0; bottom: 0; width: 52%;
+    overflow: hidden; pointer-events: none;
+  }
+  .hero-stripes::before {
+    content: '';
+    position: absolute; top: -10%; left: -60px; right: 0; bottom: -10%;
+    background: linear-gradient(180deg, var(--green) 0%, var(--green) 48%, var(--red) 48%, var(--red) 60%, var(--yellow) 60%, var(--yellow) 100%);
+    clip-path: polygon(12% 0%, 100% 0%, 100% 100%, 0% 100%);
+    opacity: 0.15;
+  }
+  .hero-content {
+    padding: 80px 60px 80px 80px;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(245,168,0,0.15); border: 1px solid var(--yellow);
+    border-radius: 20px; padding: 6px 16px;
+    font-size: 12px; font-weight: 800; letter-spacing: 1.5px;
+    color: var(--yellow); text-transform: uppercase; margin-bottom: 28px;
+  }
+  .hero-tag span { width: 6px; height: 6px; border-radius: 50%; background: var(--yellow); }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 5vw, 68px);
+    font-weight: 900; line-height: 1.05;
+    color: var(--white); margin-bottom: 24px;
+  }
+  .hero h1 .accent { color: var(--yellow); display: block; }
+  .hero p {
+    color: rgba(255,255,255,0.65); font-size: 17px;
+    line-height: 1.7; max-width: 420px; margin-bottom: 40px;
+  }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--yellow); color: var(--dark);
+    padding: 14px 32px; border-radius: 4px; border: none;
+    font-family: 'Nunito', sans-serif; font-weight: 800;
+    font-size: 15px; letter-spacing: 0.5px; cursor: pointer;
+    text-decoration: none; display: inline-block;
+    transition: all 0.2s; text-transform: uppercase;
+  }
+  .btn-primary:hover { background: var(--yellow-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(245,168,0,0.35); }
+  .btn-secondary {
+    background: transparent; color: var(--white);
+    padding: 14px 32px; border-radius: 4px;
+    border: 2px solid rgba(255,255,255,0.3);
+    font-family: 'Nunito', sans-serif; font-weight: 700;
+    font-size: 15px; cursor: pointer; text-decoration: none;
+    display: inline-block; transition: all 0.2s; text-transform: uppercase;
+  }
+  .btn-secondary:hover { border-color: var(--white); transform: translateY(-2px); }
+
+  .hero-visual {
+    display: flex; align-items: center; justify-content: center;
+    padding: 60px 60px 60px 20px;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .hero-card {
+    background: var(--white); border-radius: 16px;
+    overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    width: 100%; max-width: 420px;
+    border-top: 5px solid var(--yellow);
+    position: relative;
+  }
+  .hero-card-header {
+    background: var(--green);
+    padding: 28px 32px 24px;
+    position: relative;
+  }
+  .hero-card-header::after {
+    content: '';
+    position: absolute; bottom: -1px; left: 0; right: 0; height: 6px;
+    background: linear-gradient(90deg, var(--yellow), var(--red), var(--green));
+  }
+  .hero-card-header h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--white); font-size: 22px; margin-bottom: 4px;
+  }
+  .hero-card-header p { color: rgba(255,255,255,0.75); font-size: 13px; }
+  .hero-card-body { padding: 28px 32px; }
+  .promo-item {
+    display: flex; align-items: center; gap: 16px;
+    padding: 14px 0; border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+  .promo-item:last-child { border-bottom: none; }
+  .promo-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+  }
+  .promo-icon.yellow { background: rgba(245,168,0,0.15); }
+  .promo-icon.green { background: rgba(27,122,62,0.12); }
+  .promo-icon.red { background: rgba(192,57,43,0.1); }
+  .promo-text strong { display: block; font-size: 14px; font-weight: 800; color: var(--dark); }
+  .promo-text span { font-size: 12px; color: #888; }
+  .promo-badge {
+    margin-left: auto; background: var(--red); color: white;
+    font-size: 11px; font-weight: 800; padding: 4px 10px;
+    border-radius: 20px; white-space: nowrap;
+  }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    background: var(--yellow);
+    display: grid; grid-template-columns: repeat(4, 1fr);
+  }
+  .stat-item {
+    padding: 28px 24px;
+    text-align: center;
+    border-right: 1px solid rgba(26,26,26,0.12);
+    animation: fadeUp 0.6s ease both;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-item strong {
+    display: block; font-family: 'Playfair Display', serif;
+    font-size: 36px; font-weight: 900; color: var(--dark); line-height: 1;
+  }
+  .stat-item span { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: rgba(26,26,26,0.65); margin-top: 4px; display: block; }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 100px 80px; }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 11px; font-weight: 800; letter-spacing: 2px;
+    text-transform: uppercase; margin-bottom: 16px;
+  }
+  .section-label::before {
+    content: ''; width: 28px; height: 3px;
+    background: var(--yellow); border-radius: 2px;
+  }
+  .section-label.green::before { background: var(--green); }
+  .section-label.red::before { background: var(--red); }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 900; line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  .section-sub {
+    font-size: 17px; line-height: 1.7;
+    color: #555; max-width: 520px;
+  }
+
+  /* ── PRODUCTS ── */
+  #produtos { background: var(--white); }
+  .products-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 28px; margin-top: 56px;
+  }
+  .product-card {
+    border-radius: 12px; overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.07);
+    transition: transform 0.25s, box-shadow 0.25s;
+    cursor: pointer; background: var(--off-white);
+  }
+  .product-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.1); }
+  .product-card-img {
+    height: 180px; display: flex; align-items: center;
+    justify-content: center; font-size: 64px;
+    position: relative; overflow: hidden;
+  }
+  .product-card-img.yellow { background: linear-gradient(135deg, #FFF3CC, #FFD166); }
+  .product-card-img.green { background: linear-gradient(135deg, #D4EDDA, #A8D8B5); }
+  .product-card-img.red { background: linear-gradient(135deg, #FDDBD9, #F4A59E); }
+  .product-card-img.dark { background: linear-gradient(135deg, #2C3E50, #34495E); }
+  .product-card-img.teal { background: linear-gradient(135deg, #D1ECF1, #92D6E0); }
+  .product-card-img.orange { background: linear-gradient(135deg, #FEE8CC, #FDBA74); }
+  .product-card-body { padding: 24px; }
+  .product-card-body h4 { font-weight: 800; font-size: 17px; margin-bottom: 8px; }
+  .product-card-body p { font-size: 13px; color: #666; line-height: 1.6; }
+  .product-card-footer {
+    padding: 0 24px 20px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .product-tag {
+    font-size: 11px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 0.8px; padding: 4px 10px; border-radius: 4px;
+  }
+  .product-tag.yellow { background: rgba(245,168,0,0.15); color: #8B6200; }
+  .product-tag.green { background: rgba(27,122,62,0.12); color: var(--green); }
+  .product-tag.red { background: rgba(192,57,43,0.1); color: var(--red); }
+  .product-arrow { font-size: 20px; color: #ccc; transition: color 0.2s, transform 0.2s; }
+  .product-card:hover .product-arrow { color: var(--yellow); transform: translateX(4px); }
+
+  /* ── PROMO BANNER ── */
+  .promo-section {
+    background: var(--dark); padding: 80px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+  }
+  .promo-content .section-label { color: var(--yellow); }
+  .promo-content .section-title { color: var(--white); }
+  .promo-content .section-sub { color: rgba(255,255,255,0.6); }
+  .promo-content .btn-primary { margin-top: 36px; display: inline-block; }
+  .promo-offers {
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .promo-offer-card {
+    background: rgba(255,255,255,0.05); border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 20px 24px; display: flex; align-items: center; gap: 20px;
+    transition: background 0.2s;
+  }
+  .promo-offer-card:hover { background: rgba(255,255,255,0.09); }
+  .promo-offer-icon { font-size: 36px; flex-shrink: 0; }
+  .promo-offer-text strong { display: block; color: var(--white); font-size: 16px; font-weight: 800; margin-bottom: 4px; }
+  .promo-offer-text span { color: rgba(255,255,255,0.5); font-size: 13px; }
+  .promo-offer-price {
+    margin-left: auto; text-align: right; flex-shrink: 0;
+  }
+  .promo-offer-price .old { color: rgba(255,255,255,0.3); font-size: 12px; text-decoration: line-through; display: block; }
+  .promo-offer-price .new { color: var(--yellow); font-size: 20px; font-weight: 900; font-family: 'Playfair Display', serif; }
+
+  /* ── DIFERENCIAIS ── */
+  #diferenciais { background: var(--off-white); }
+  .diferenciais-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 24px; margin-top: 56px;
+  }
+  .diferencial-card {
+    background: var(--white); border-radius: 12px; padding: 32px 24px;
+    border-bottom: 4px solid transparent;
+    transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+    text-align: center;
+  }
+  .diferencial-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.08);
+  }
+  .diferencial-card:nth-child(1):hover { border-color: var(--yellow); }
+  .diferencial-card:nth-child(2):hover { border-color: var(--green); }
+  .diferencial-card:nth-child(3):hover { border-color: var(--red); }
+  .diferencial-card:nth-child(4):hover { border-color: var(--yellow); }
+  .diferencial-emoji { font-size: 44px; margin-bottom: 16px; display: block; }
+  .diferencial-card h4 { font-weight: 800; font-size: 16px; margin-bottom: 10px; }
+  .diferencial-card p { font-size: 13px; color: #777; line-height: 1.6; }
+
+  /* ── INSTAGRAM / FEED ── */
+  #instagram {
+    background: var(--dark); text-align: center; padding: 100px 80px;
+  }
+  #instagram .section-label { color: var(--yellow); justify-content: center; }
+  #instagram .section-label::before { background: var(--yellow); }
+  #instagram .section-title { color: var(--white); margin: 0 auto 16px; }
+  #instagram .section-sub { color: rgba(255,255,255,0.5); margin: 0 auto 56px; }
+  .insta-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 12px; margin-bottom: 48px;
+  }
+  .insta-item {
+    aspect-ratio: 1; border-radius: 8px; overflow: hidden;
+    font-size: 52px; display: flex; align-items: center;
+    justify-content: center; cursor: pointer; position: relative;
+    transition: transform 0.25s;
+  }
+  .insta-item:hover { transform: scale(1.03); }
+  .insta-item::after {
+    content: ''; position: absolute; inset: 0;
+    background: rgba(26,26,26,0); transition: background 0.2s;
+  }
+  .insta-item:hover::after { background: rgba(245,168,0,0.2); }
+  .insta-item:nth-child(1) { background: linear-gradient(135deg, #1B7A3E, #27AE60); }
+  .insta-item:nth-child(2) { background: linear-gradient(135deg, #C0392B, #E74C3C); }
+  .insta-item:nth-child(3) { background: linear-gradient(135deg, #F5A800, #FFD166); }
+  .insta-item:nth-child(4) { background: linear-gradient(135deg, #2C3E50, #4A6174); }
+  .insta-item:nth-child(5) { background: linear-gradient(135deg, #8B4513, #D2691E); }
+  .insta-item:nth-child(6) { background: linear-gradient(135deg, #1B7A3E, #4CAF50); }
+  .insta-item:nth-child(7) { background: linear-gradient(135deg, #F5A800, #E67E22); }
+  .insta-item:nth-child(8) { background: linear-gradient(135deg, #C0392B, #922B21); }
+
+  /* ── CONTATO ── */
+  #contato { background: var(--off-white); }
+  .contato-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .contato-info .section-label { color: var(--green); }
+  .contato-details { margin-top: 40px; display: flex; flex-direction: column; gap: 20px; }
+  .contato-item {
+    display: flex; align-items: flex-start; gap: 16px;
+    background: var(--white); padding: 20px 24px; border-radius: 10px;
+    border-left: 4px solid var(--yellow);
+  }
+  .contato-item-icon { font-size: 24px; flex-shrink: 0; margin-top: 2px; }
+  .contato-item strong { display: block; font-size: 14px; font-weight: 800; margin-bottom: 4px; }
+  .contato-item span { font-size: 14px; color: #666; }
+  .contato-form {
+    background: var(--white); border-radius: 16px;
+    padding: 40px; box-shadow: 0 8px 40px rgba(0,0,0,0.06);
+    border-top: 4px solid var(--green);
+  }
+  .contato-form h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px; font-weight: 700; margin-bottom: 28px;
+  }
+  .form-row { margin-bottom: 20px; }
+  .form-row label { display: block; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: #555; margin-bottom: 8px; }
+  .form-row input, .form-row textarea, .form-row select {
+    width: 100%; padding: 12px 16px; border-radius: 6px;
+    border: 1.5px solid #E0E0E0; font-family: 'Nunito', sans-serif;
+    font-size: 14px; background: var(--off-white); transition: border-color 0.2s;
+    outline: none; resize: none;
+  }
+  .form-row input:focus, .form-row textarea:focus, .form-row select:focus { border-color: var(--green); }
+  .form-row textarea { height: 110px; }
+  .form-submit {
+    width: 100%; padding: 14px; background: var(--green);
+    color: white; border: none; border-radius: 6px;
+    font-family: 'Nunito', sans-serif; font-weight: 800;
+    font-size: 15px; text-transform: uppercase; letter-spacing: 0.5px;
+    cursor: pointer; transition: background 0.2s, transform 0.15s;
+    margin-top: 8px;
+  }
+  .form-submit:hover { background: var(--green-light); transform: translateY(-1px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark); padding: 64px 80px 32px;
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px; padding-bottom: 48px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .footer-brand p {
+    color: rgba(255,255,255,0.45); font-size: 13px; line-height: 1.7;
+    margin-top: 16px; max-width: 260px;
+  }
+  .footer-stripe {
+    width: 100%; height: 4px; border-radius: 2px;
+    background: linear-gradient(90deg, var(--red), var(--green), var(--yellow));
+    margin: 16px 0;
+  }
+  .footer-col h5 {
+    color: var(--yellow); font-size: 12px; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 20px;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+  .footer-col ul a:hover { color: var(--yellow); }
+  .footer-bottom {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 28px;
+  }
+  .footer-bottom p { color: rgba(255,255,255,0.3); font-size: 12px; }
+  .footer-social { display: flex; gap: 12px; }
+  .social-btn {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: rgba(255,255,255,0.06); display: flex; align-items: center;
+    justify-content: center; text-decoration: none; font-size: 16px;
+    transition: background 0.2s;
+  }
+  .social-btn:hover { background: var(--yellow); }
+
+  /* ── WHATSAPP FAB ── */
+  .whatsapp-fab {
+    position: fixed; bottom: 28px; right: 28px; z-index: 99;
+    width: 56px; height: 56px; border-radius: 50%;
+    background: #25D366; display: flex; align-items: center;
+    justify-content: center; box-shadow: 0 6px 24px rgba(37,211,102,0.5);
+    font-size: 26px; text-decoration: none; cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: pulse 2.5s infinite;
+  }
+  .whatsapp-fab:hover { transform: scale(1.1); box-shadow: 0 10px 32px rgba(37,211,102,0.6); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 6px 24px rgba(37,211,102,0.5); }
+    50%       { box-shadow: 0 6px 32px rgba(37,211,102,0.75); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    nav { padding: 14px 28px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-content { padding: 60px 32px 0; }
+    .hero-visual { padding: 32px; }
+    section { padding: 72px 32px; }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .promo-section { grid-template-columns: 1fr; padding: 60px 32px; }
+    .diferenciais-grid { grid-template-columns: repeat(2, 1fr); }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    .insta-grid { grid-template-columns: repeat(3, 1fr); }
+    .contato-layout { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    footer { padding: 48px 32px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">
+    <div class="badge">AE</div>
+    <span>Agropecuária <em>Ebenézer</em></span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="javascript:void(0)" onclick="document.getElementById('produtos').scrollIntoView({behavior:'smooth'})">Produtos</a></li>
+    <li><a href="javascript:void(0)" onclick="document.getElementById('diferenciais').scrollIntoView({behavior:'smooth'})">Sobre</a></li>
+    <li><a href="javascript:void(0)" onclick="document.getElementById('instagram').scrollIntoView({behavior:'smooth'})">Redes</a></li>
+    <li><a href="javascript:void(0)" onclick="document.getElementById('contato').scrollIntoView({behavior:'smooth'})">Contato</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contato').scrollIntoView({behavior:'smooth'})">Fale Conosco</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-stripes"></div>
+  <div class="hero-content">
+    <div class="hero-tag"><span></span> Miguel Pereira & Avelar — RJ</div>
+    <h1>
+      A loja que atende<br>
+      <span class="accent">o campo e a cidade</span>
+      em um só lugar.
+    </h1>
+    <p>Rações, medicamentos, selaria, botas, chapéus, ferramentas, produtos para piscina e acessórios pet. Tudo que você precisa, você encontra na Ebenézer.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('produtos').scrollIntoView({behavior:'smooth'})">Ver Produtos</button>
+      <button class="btn-secondary" onclick="document.getElementById('contato').scrollIntoView({behavior:'smooth'})">Localização</button>
+    </div>
+  </div>
+  
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <strong>+15</strong>
+    <span>Anos de Mercado</span>
+  </div>
+  <div class="stat-item">
+    <strong>+500</strong>
+    <span>Produtos Disponíveis</span>
+  </div>
+  <div class="stat-item">
+    <strong>+8k</strong>
+    <span>Clientes Atendidos</span>
+  </div>
+  <div class="stat-item">
+    <strong>5★</strong>
+    <span>Avaliação no Google</span>
+  </div>
+</div>
+
+<!-- PRODUTOS -->
+<section id="produtos">
+  <div class="section-label">Nossos Produtos</div>
+  <h2 class="section-title">Variedade, nutrição e<br>as melhores marcas.</h2>
+  <p class="section-sub">Encontre tudo o que seu pet e sua propriedade precisam, com qualidade garantida e preços justos.</p>
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-card-img yellow">🐶</div>
+      <div class="product-card-body">
+        <h4>Rações em Geral</h4>
+        <p>Para cães, gatos e outros animais. Filhotes, adultos e sênior. Supreme, Special Dog, Quatree e mais.</p>
+      </div>
+      <div class="product-card-footer">
+        <span class="product-tag yellow">Pet Shop</span>
+        <span class="product-arrow">→</span>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-card-img red">💊</div>
+      <div class="product-card-body">
+        <h4>Medicamentos Vet.</h4>
+        <p>Vermífugos, antipulgas, antiparasitários e suplementos com orientação especializada.</p>
+      </div>
+      <div class="product-card-footer">
+        <span class="product-tag red">Veterinária</span>
+        <span class="product-arrow">→</span>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-card-img dark">🥾</div>
+      <div class="product-card-body">
+        <h4>Botas & Selaria</h4>
+        <p>Botas de borracha nas melhores cores, artigos de selaria e equipamentos para o trabalho no campo.</p>
+      </div>
+      <div class="product-card-footer">
+        <span class="product-tag red">Campo</span>
+        <span class="product-arrow">→</span>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-card-img teal">🔧</div>
+      <div class="product-card-body">
+        <h4>Ferramentas</h4>
+        <p>Ferramentas em geral para uso rural e doméstico, sementes e insumos agrícolas de qualidade.</p>
+      </div>
+      <div class="product-card-footer">
+        <span class="product-tag green">Agro</span>
+        <span class="product-arrow">→</span>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-card-img orange">🏊</div>
+      <div class="product-card-body">
+        <h4>Piscina & Jardim</h4>
+        <p>Produtos para manutenção de piscina, jardinagem e cuidados com seu espaço externo.</p>
+      </div>
+      <div class="product-card-footer">
+        <span class="product-tag yellow">Casa</span>
+        <span class="product-arrow">→</span>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-card-img green">🧢</div>
+      <div class="product-card-body">
+        <h4>Chapéus, Bonés & Acessórios</h4>
+        <p>Chapéus de palha, bonés, acessórios pet, coleiras, camas e muito mais para o seu dia a dia.</p>
+      </div>
+      <div class="product-card-footer">
+        <span class="product-tag green">Acessórios</span>
+        <span class="product-arrow">→</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMO BANNER -->
+
+<!-- DIFERENCIAIS -->
+<section id="diferenciais">
+  <div style="text-align:center; max-width:560px; margin:0 auto;">
+    <div class="section-label green" style="justify-content:center">Por que a Ebenézer?</div>
+    <h2 class="section-title">Confiança que<br>você pode sentir.</h2>
+    <p class="section-sub" style="margin:0 auto">Mais do que uma loja, somos parceiros de quem ama animais e cuida da terra.</p>
+  </div>
+  <div class="diferenciais-grid">
+    <div class="diferencial-card">
+      <span class="diferencial-emoji">🏆</span>
+      <h4>Marcas de Qualidade</h4>
+      <p>Trabalhamos apenas com marcas reconhecidas e produtos com procedência garantida.</p>
+    </div>
+    <div class="diferencial-card">
+      <span class="diferencial-emoji">🤝</span>
+      <h4>Atendimento Humano</h4>
+      <p>Nossa equipe é apaixonada por animais e campo, oferecendo orientação personalizada.</p>
+    </div>
+    <div class="diferencial-card">
+      <span class="diferencial-emoji">💰</span>
+      <h4>Preço Justo</h4>
+      <p>Promoções frequentes, descontos à vista e condições especiais para fidelização.</p>
+    </div>
+    <div class="diferencial-card">
+      <span class="diferencial-emoji">📍</span>
+      <h4>Localização Central</h4>
+      <p>No centro de Miguel Pereira, de fácil acesso e com estacionamento próximo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section id="instagram">
+  <div class="section-label" style="justify-content:center">Siga no Instagram</div>
+  <h2 class="section-title">@agropecuariaebenezer</h2>
+  <p class="section-sub">Promoções, dicas e novidades direto no seu feed.</p>
+  <div class="insta-grid">
+    <div class="insta-item">🐶</div>
+    <div class="insta-item">🌾</div>
+    <div class="insta-item">🐱</div>
+    <div class="insta-item">💊</div>
+    <div class="insta-item">🐾</div>
+    <div class="insta-item">🌿</div>
+    <div class="insta-item">🎾</div>
+    <div class="insta-item">🌱</div>
+  </div>
+  <a href="https://instagram.com/agropecuariaebenezer" target="_blank" class="btn-primary">Ver Perfil Completo</a>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="contato-layout">
+    <div class="contato-info">
+      <div class="section-label green">Nossas Unidades</div>
+      <h2 class="section-title">Estamos aqui<br>para te atender.</h2>
+      <p class="section-sub">Duas unidades para te atender melhor, com toda a variedade que o campo e a cidade precisam.</p>
+      <div class="contato-details">
+        <div class="contato-item" style="border-left-color:var(--green)">
+          <span class="contato-item-icon">📍</span>
+          <div>
+            <strong>Unidade Miguel Pereira</strong>
+            <span>Rua Áurea Pinheiro, 65 — Centro</span>
+            <span style="display:block; margin-top:4px; font-size:13px; color:#888">Seg–Sex: 09h–18h · Dom: Fechado</span>
+          </div>
+        </div>
+        <div class="contato-item" style="border-left-color:var(--green)">
+          <span class="contato-item-icon">📞</span>
+          <div>
+            <strong>WhatsApp Miguel Pereira</strong>
+            <span>(24) 98153-2299</span>
+          </div>
+        </div>
+        <div class="contato-item" style="border-left-color:var(--red)">
+          <span class="contato-item-icon">📍</span>
+          <div>
+            <strong>Unidade Avelar</strong>
+            <span>R. Barão de Capivari, 107 — Paty do Alferes</span>
+            <span style="display:block; margin-top:4px; font-size:13px; color:#888">08h–19h</span>
+          </div>
+        </div>
+        <div class="contato-item" style="border-left-color:var(--red)">
+          <span class="contato-item-icon">📞</span>
+          <div>
+            <strong>WhatsApp Avelar</strong>
+            <span>(24) 98169-2430</span>
+          </div>
+        </div>
+        <div class="contato-item">
+          <span class="contato-item-icon">✉️</span>
+          <div>
+            <strong>E-mail</strong>
+            <span>mpbgrupoebenezer@gmail.com</span>
+          </div>
+        </div>
+        <div class="contato-item">
+          <span class="contato-item-icon">📸</span>
+          <div>
+            <strong>Instagram</strong>
+            <span>@agropecuariaebenezer</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contato-form">
+      <h3>Envie uma Mensagem</h3>
+      <div class="form-row">
+        <label for="f-nome">Seu Nome *</label>
+        <input id="f-nome" type="text" placeholder="Como posso te chamar?">
+      </div>
+      <div class="form-row">
+        <label for="f-unidade">Unidade *</label>
+        <select id="f-unidade">
+          <option value="Miguel Pereira">Miguel Pereira — Rua Áurea Pinheiro, 65</option>
+          <option value="Avelar">Avelar — R. Barão de Capivari, 107</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="f-assunto">Assunto *</label>
+        <select id="f-assunto">
+          <option value="Consulta sobre produto">Consulta sobre produto</option>
+          <option value="Promoções e ofertas">Promoções e ofertas</option>
+          <option value="Dúvidas veterinárias">Dúvidas veterinárias</option>
+          <option value="Insumos agrícolas">Insumos agrícolas</option>
+          <option value="Outro assunto">Outro assunto</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="f-msg">Mensagem *</label>
+        <textarea id="f-msg" placeholder="Escreva sua dúvida ou pedido..."></textarea>
+      </div>
+      <div id="f-erro" style="display:none; color:var(--red); font-size:13px; font-weight:700; margin-bottom:12px;">⚠️ Preencha os campos obrigatórios (Nome, Assunto e Mensagem).</div>
+      <button class="form-submit" onclick="enviarWhatsApp()">
+        <span style="margin-right:8px">💬</span> Enviar pelo WhatsApp
+      </button>
+      <p style="font-size:12px; color:#999; margin-top:12px; text-align:center;">Você será redirecionado para o WhatsApp com a mensagem já preenchida.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="nav-logo">
+        <div class="badge">AE</div>
+        <span style="color:white; font-family:'Playfair Display',serif; font-size:20px; font-weight:700;">Agropecuária <em style="color:var(--yellow); font-style:normal">Ebenézer</em></span>
+      </div>
+      <div class="footer-stripe"></div>
+      <p>A loja que atende o homem do campo e da cidade. Duas unidades em Miguel Pereira e Avelar — RJ. mpbgrupoebenezer@gmail.com</p>
+    </div>
+    <div class="footer-col">
+      <h5>Produtos</h5>
+      <ul>
+        <li><a href="#">Rações para Cães</a></li>
+        <li><a href="#">Rações para Gatos</a></li>
+        <li><a href="#">Medicamentos Vet.</a></li>
+        <li><a href="#">Brinquedos</a></li>
+        <li><a href="#">Sementes</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Empresa</h5>
+      <ul>
+        <li><a href="#">Sobre Nós</a></li>
+        <li><a href="#">Promoções</a></li>
+        <li><a href="#">Adote um Amigo</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Redes Sociais</h5>
+      <ul>
+        <li><a href="https://instagram.com/agropecuariaebenezer" target="_blank">Instagram</a></li>
+        <li><a href="#">WhatsApp</a></li>
+        <li><a href="#">Facebook</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Agropecuária Ebenézer · Todos os direitos reservados</p>
+    <div class="footer-social">
+      <a href="https://instagram.com/agropecuariaebenezer" class="social-btn" target="_blank">📸</a>
+      <a href="https://wa.me/5524999964172" class="social-btn" target="_blank">💬</a>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp FAB -->
+<a href="https://wa.me/5524981532299" class="whatsapp-fab" target="_blank" title="Fale no WhatsApp">💬</a>
+
+<script>
+  function enviarWhatsApp() {
+    var nome    = document.getElementById('f-nome').value.trim();
+    var unidade = document.getElementById('f-unidade').value;
+    var assunto = document.getElementById('f-assunto').value;
+    var msg     = document.getElementById('f-msg').value.trim();
+    var erro    = document.getElementById('f-erro');
+
+    if (!nome || !msg) {
+      erro.style.display = 'block';
+      return;
+    }
+    erro.style.display = 'none';
+
+    var numero = unidade === 'Avelar' ? '5524981692430' : '5524981532299';
+
+    var texto = 'Olá, Agropecuária Ebenézer! 👋\n\n';
+    texto += '*Nome:* ' + nome + '\n';
+    texto += '*Unidade:* ' + unidade + '\n';
+    texto += '*Assunto:* ' + assunto + '\n';
+    texto += '*Mensagem:* ' + msg;
+
+    var url = 'https://wa.me/' + numero + '?text=' + encodeURIComponent(texto);
+    window.open(url, '_blank');
+  }
+</script>
+
+</body>
+</html>
